@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintech Applications & Innovations - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 1.2rem;
+        }
+
+        .content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .markdown-content {
+            max-width: 100%;
+        }
+
+        .markdown-content h2 {
+            color: #2563eb;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 0.5rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .markdown-content h3 {
+            color: #7c3aed;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .markdown-content h4 {
+            color: #10b981;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .markdown-content pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-left: 4px solid #2563eb;
+        }
+
+        .markdown-content code {
+            background: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e11d48;
+        }
+
+        .markdown-content pre code {
+            background: transparent;
+            padding: 0;
+            color: #e2e8f0;
+        }
+
+        .markdown-content ul, .markdown-content ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        .markdown-content li {
+            margin: 0.5rem 0;
+        }
+
+        .markdown-content strong {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .markdown-content hr {
+            border: none;
+            border-top: 2px solid #e2e8f0;
+            margin: 2rem 0;
+        }
+
+        .markdown-content blockquote {
+            border-left: 4px solid #f59e0b;
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .toc {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .toc h3 {
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            padding: 0.5rem 0;
+        }
+
+        .toc a {
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #2563eb;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .nav-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Fintech Applications and Innovations</h1>
+        </header>
+
+        <div class="content">
+            <div class="toc">
+                <h3>📑 Table of Contents</h3>
+                <ul>
+                    <li><a href="#module1">Module 1: API Consumption </a></li>
+                    <li><a href="#module2">Module 2: Payment Gateway Integration </a></li>
+                    <li><a href="#module3">Module 3: Fintech Mini-Applications</a></li>
+                    <li><a href="#module4">Module 4: Blockchain & Smart Contracts</a></li>
+                    <li><a href="#module5">Module 5: Data Visualization </a></li>
+                    <li><a href="#casestudies">Case Studies</a></li>
+                    <li><a href="#projects">Hands-on Projects</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </div>
+
+            <div class="markdown-content" id="presentation-content">
+                <p>Loading presentation content...</p>
+            </div>
+
+            <div class="nav-buttons">
+                <a href="index.html" class="btn">🏠 Back to Main Website</a>
+                <a href="presentation.md" class="btn-secondary" download>📥 Download Presentation (MD)</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        // Fetch and render the markdown presentation
+        fetch('presentation.md')
+            .then(response => response.text())
+            .then(markdown => {
+                const contentDiv = document.getElementById('presentation-content');
+                contentDiv.innerHTML = marked.parse(markdown);
+                
+                // Add IDs to sections for navigation
+                const headings = contentDiv.querySelectorAll('h2');
+                headings.forEach((heading, index) => {
+                    const text = heading.textContent.toLowerCase();
+                    if (text.includes('module 1')) heading.id = 'module1';
+                    if (text.includes('module 2')) heading.id = 'module2';
+                    if (text.includes('module 3')) heading.id = 'module3';
+                    if (text.includes('module 4')) heading.id = 'module4';
+                    if (text.includes('module 5')) heading.id = 'module5';
+                    if (text.includes('case studies')) heading.id = 'casestudies';
+                    if (text.includes('hands-on project')) heading.id = 'projects';
+                    if (text.includes('resources')) heading.id = 'resources';
+                });
+            })
+            .catch(error => {
+                console.error('Error loading presentation:', error);
+                document.getElementById('presentation-content').innerHTML = 
+                    '<p style="color: red;">Error loading presentation. Please check that presentation.md exists.</p>';
+            });
+    </script>
+</body>
+</html>
+

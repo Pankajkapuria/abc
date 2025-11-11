@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintech Applications & Innovations - Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Fintech Learning Hub</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#api-demos">API Demos</a></li>
+                <li><a href="#calculators">Calculators</a></li>
+                <li><a href="#blockchain">Blockchain</a></li>
+                <li><a href="#case-studies">Case Studies</a></li>
+                <li><a href="#visualizations">Visualizations</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Fintech Applications & Innovations</h1>
+            <div class="hero-cards">
+                <div class="hero-card">
+                    <i class="fas fa-code"></i>
+                    <h3>API Integration</h3>
+                    <p>Stock, Forex, Crypto APIs</p>
+                </div>
+                <div class="hero-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Financial Tools</h3>
+                    <p>EMI, Savings, Robo-Advisor</p>
+                </div>
+                <div class="hero-card">
+                    <i class="fas fa-link"></i>
+                    <h3>Blockchain</h3>
+                    <p>Smart Contracts & APIs</p>
+                </div>
+                <div class="hero-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Visualizations</h3>
+                    <p>Python Data Analytics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Demos Section -->
+    <section id="api-demos" class="section">
+        <div class="container">
+            <h2>Live API Demonstrations</h2>
+            <p class="section-subtitle">Real-time data from financial APIs</p>
+            
+            <div class="api-grid">
+                <!-- Crypto Prices -->
+                <div class="api-card">
+                    <h3><i class="fab fa-bitcoin"></i> Cryptocurrency Prices</h3>
+                    <div class="api-controls">
+                        <select id="crypto-select">
+                            <option value="bitcoin">Bitcoin</option>
+                            <option value="ethereum">Ethereum</option>
+                            <option value="cardano">Cardano</option>
+                            <option value="solana">Solana</option>
+                        </select>
+                        <button onclick="fetchCryptoPrice()" class="btn-primary">Get Price</button>
+                        <button onclick="loadCryptoPriceChart()" class="btn-primary">📊 View Chart</button>
+                    </div>
+                    <div id="crypto-result" class="result-box"></div>
+                    <div id="crypto-price-chart" class="chart-container" style="margin-top: 15px;"></div>
+                </div>
+
+                <!-- Stock Prices -->
+                <div class="api-card">
+                    <h3><i class="fas fa-chart-line"></i> Stock Market Data</h3>
+                    <div class="api-controls">
+                        <input type="text" id="stock-symbol" placeholder="Enter symbol (e.g., AAPL)" value="AAPL">
+                        <button onclick="fetchStockPrice()" class="btn-primary">Get Quote</button>
+                        <button onclick="loadStockDataChart()" class="btn-primary">📊 View Chart</button>
+                    </div>
+                    <div id="stock-result" class="result-box"></div>
+                    <div id="stock-data-chart" class="chart-container" style="margin-top: 15px;"></div>
+                </div>
+
+                <!-- Forex Rates -->
+                <div class="api-card">
+                    <h3><i class="fas fa-exchange-alt"></i> Forex Exchange Rates</h3>
+                    <div class="api-controls">
+                        <select id="forex-from">
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="INR" selected>INR</option>
+                        </select>
+                        <span>to</span>
+                        <select id="forex-to">
+                            <option value="USD" selected>USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="INR">INR</option>
+                        </select>
+                        <button onclick="fetchForexRate()" class="btn-primary">Convert</button>
+                        <!-- <button onclick="loadForexChart()" class="btn-primary">📊 View Chart</button> -->
+                    </div>
+                    <div id="forex-result" class="result-box"></div>
+                    <div id="forex-chart" class="chart-container" style="margin-top: 15px;"></div>
+                </div>
+
+                <!-- Payment Gateway Demo -->
+                <div class="api-card">
+                    <h3><i class="fas fa-credit-card"></i> Payment Gateway Demo</h3>
+                    <div class="api-controls">
+                        <input type="number" id="payment-amount" placeholder="Amount" value="1000">
+                        <button onclick="simulatePayment()" class="btn-primary">Process Payment</button>
+                        <!-- <button onclick="loadPaymentChart()" class="btn-primary">📊 View Chart</button> -->
+                    </div>
+                    <div id="payment-result" class="result-box"></div>
+                    <div id="payment-chart" class="chart-container" style="margin-top: 15px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculators Section -->
+    <section id="calculators" class="section bg-light">
+        <div class="container">
+            <h2>Financial Calculators</h2>
+            <p class="section-subtitle">Interactive fintech mini-applications</p>
+            
+            <div class="calculator-grid">
+                <!-- EMI Calculator -->
+                <div class="calculator-card">
+                    <h3><i class="fas fa-home"></i> EMI Calculator</h3>
+                    <div class="form-group">
+                        <label>Loan Amount (₹)</label>
+                        <input type="number" id="emi-principal" value="1000000" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Interest Rate (% per annum)</label>
+                        <input type="number" id="emi-rate" value="8.5" step="0.1" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Tenure (months)</label>
+                        <input type="number" id="emi-tenure" value="240" class="form-input">
+                    </div>
+                    <button onclick="calculateEMI()" class="btn-primary btn-block">Calculate EMI</button>
+                    <div id="emi-result" class="result-box"></div>
+                </div>
+
+                <!-- Savings Calculator -->
+                <div class="calculator-card">
+                    <h3><i class="fas fa-piggy-bank"></i> Savings Calculator</h3>
+                    <div class="form-group">
+                        <label>Monthly Investment (₹)</label>
+                        <input type="number" id="savings-monthly" value="5000" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Return (% per annum)</label>
+                        <input type="number" id="savings-rate" value="12" step="0.1" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Investment Period (years)</label>
+                        <input type="number" id="savings-years" value="10" class="form-input">
+                    </div>
+                    <button onclick="calculateSavings()" class="btn-primary btn-block">Calculate Returns</button>
+                    <div id="savings-result" class="result-box"></div>
+                </div>
+
+                <!-- Robo-Advisor Demo -->
+                <div class="calculator-card">
+                    <h3><i class="fas fa-robot"></i> Robo-Advisor</h3>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="robo-age" value="30" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Risk Tolerance</label>
+                        <select id="robo-risk" class="form-input">
+                            <option value="conservative">Conservative</option>
+                            <option value="moderate" selected>Moderate</option>
+                            <option value="aggressive">Aggressive</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Investment Amount (₹)</label>
+                        <input type="number" id="robo-amount" value="100000" class="form-input">
+                    </div>
+                    <button onclick="getRoboAdvice()" class="btn-primary btn-block">Get Portfolio Advice</button>
+                    <button onclick="loadRoboAdviceChart()" class="btn-primary btn-block" style="margin-top: 8px;">📊 View Portfolio Chart</button>
+                    <div id="robo-result" class="result-box"></div>
+                    <div id="robo-chart" class="chart-container" style="margin-top: 15px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blockchain Section -->
+    <section id="blockchain" class="section">
+        <div class="container">
+            <h2>Blockchain & Smart Contracts</h2>
+            <p class="section-subtitle">Explore blockchain data using Python APIs</p>
+            
+            <div class="blockchain-grid">
+                <div class="blockchain-card">
+                    <h3><i class="fab fa-ethereum"></i> Ethereum Network Stats</h3>
+                    <button onclick="fetchEthereumStats()" class="btn-primary">Fetch Stats</button>
+                    <button onclick="loadEthereumChart()" class="btn-primary">📊 View Chart</button>
+                    <div id="eth-stats" class="result-box"></div>
+                    <div id="ethereum-chart" class="chart-container" style="margin-top: 15px;"></div>
+                </div>
+                
+                <div class="blockchain-card">
+                    <h3><i class="fas fa-cube"></i> Latest Block Info</h3>
+                    <button onclick="fetchLatestBlock()" class="btn-primary">Get Latest Block</button>
+                    <button onclick="loadBlockChart()" class="btn-primary">📊 View Chart</button>
+                    <div id="block-info" class="result-box"></div>
+                    <div id="block-chart" class="chart-container" style="margin-top: 15px;"></div>
+                </div>
+                
+                <div class="blockchain-card">
+                    <h3><i class="fas fa-file-contract"></i> Smart Contract Demo</h3>
+                    <input type="text" id="contract-address" placeholder="Contract Address" class="form-input">
+                    <button onclick="fetchContractData()" class="btn-primary">Query Contract</button>
+                    <div id="contract-result" class="result-box"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section id="case-studies" class="section bg-light">
+        <div class="container">
+            <h2>Real-World Case Studies</h2>
+            <p class="section-subtitle">Python in leading fintech companies</p>
+            
+            <div class="case-studies-grid">
+                <div class="case-study-card india">
+                    <div class="case-study-header">
+                        <i class="fas fa-flag"></i>
+                        <h3>India: PhonePe Analytics</h3>
+                    </div>
+                    <p><strong>Company:</strong> PhonePe (Walmart-owned)</p>
+                    <p><strong>Use Case:</strong> Python-driven real-time transaction analytics and fraud detection</p>
+                    <ul>
+                        <li>Processing 2+ billion transactions monthly</li>
+                        <li>Machine learning for fraud detection using scikit-learn</li>
+                        <li>Real-time data pipelines with Apache Kafka & Python</li>
+                        <li>Pandas & NumPy for financial data analysis</li>
+                    </ul>
+                    <button onclick="showCaseStudyDetails('phonepe')" class="btn-secondary">Learn More</button>
+                    <div id="phonepe-chart" class="chart-container" style="margin-top: 15px;"></div>
+                    <button onclick="loadCaseStudyChart('phonepe')" class="btn-primary btn-sm" style="margin-top: 8px;">📊 View Analytics</button>
+                </div>
+
+                <div class="case-study-card india">
+                    <div class="case-study-header">
+                        <i class="fas fa-flag"></i>
+                        <h3>India: ICICI Bank Digital Labs</h3>
+                    </div>
+                    <p><strong>Company:</strong> ICICI Bank</p>
+                    <p><strong>Use Case:</strong> AI-powered banking solutions and risk analytics</p>
+                    <ul>
+                        <li>Credit risk modeling using Python ML libraries</li>
+                        <li>Customer segmentation with clustering algorithms</li>
+                        <li>Chatbot development using NLP (NLTK, spaCy)</li>
+                        <li>Portfolio optimization with SciPy</li>
+                    </ul>
+                    <button onclick="showCaseStudyDetails('icici')" class="btn-secondary">Learn More</button>
+                    <div id="icici-chart" class="chart-container" style="margin-top: 15px;"></div>
+                    <button onclick="loadCaseStudyChart('icici')" class="btn-primary btn-sm" style="margin-top: 8px;">📊 View Analytics</button>
+                </div>
+
+                <div class="case-study-card international">
+                    <div class="case-study-header">
+                        <i class="fas fa-globe"></i>
+                        <h3>International: Betterment</h3>
+                    </div>
+                    <p><strong>Company:</strong> Betterment (USA)</p>
+                    <p><strong>Use Case:</strong> Robo-advisory platform for automated investing</p>
+                    <ul>
+                        <li>Portfolio rebalancing algorithms in Python</li>
+                        <li>Tax-loss harvesting automation</li>
+                        <li>Django-based backend infrastructure</li>
+                        <li>Quantitative analysis with QuantLib-Python</li>
+                    </ul>
+                    <button onclick="showCaseStudyDetails('betterment')" class="btn-secondary">Learn More</button>
+                    <div id="betterment-chart" class="chart-container" style="margin-top: 15px;"></div>
+                    <button onclick="loadCaseStudyChart('betterment')" class="btn-primary btn-sm" style="margin-top: 8px;">📊 View Analytics</button>
+                </div>
+
+                <div class="case-study-card international">
+                    <div class="case-study-header">
+                        <i class="fas fa-globe"></i>
+                        <h3>International: Wealthfront</h3>
+                    </div>
+                    <p><strong>Company:</strong> Wealthfront (USA)</p>
+                    <p><strong>Use Case:</strong> Automated investment management platform</p>
+                    <ul>
+                        <li>Modern Portfolio Theory implementation in Python</li>
+                        <li>Risk parity strategies using NumPy</li>
+                        <li>Backtesting frameworks with Zipline</li>
+                        <li>Real-time market data processing</li>
+                    </ul>
+                    <button onclick="showCaseStudyDetails('wealthfront')" class="btn-secondary">Learn More</button>
+                    <div id="wealthfront-chart" class="chart-container" style="margin-top: 15px;"></div>
+                    <button onclick="loadCaseStudyChart('wealthfront')" class="btn-primary btn-sm" style="margin-top: 8px;">📊 View Analytics</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visualizations Section -->
+    <section id="visualizations" class="section">
+        <div class="container">
+            <h2>Python Data Visualizations</h2>
+            <p class="section-subtitle">Interactive charts powered by Python backend</p>
+            
+            <div class="viz-grid">
+                <div class="viz-card">
+                    <h3>Stock Price Trends</h3>
+                    <button onclick="loadStockChart()" class="btn-primary">Generate Chart</button>
+                    <div id="stock-chart" class="chart-container"></div>
+                </div>
+                
+                <div class="viz-card">
+                    <h3>Portfolio Allocation</h3>
+                    <button onclick="loadPortfolioChart()" class="btn-primary">Generate Chart</button>
+                    <div id="portfolio-chart" class="chart-container"></div>
+                </div>
+                
+                <div class="viz-card">
+                    <h3>Crypto Market Analysis</h3>
+                    <button onclick="loadCryptoChart()" class="btn-primary">Generate Chart</button>
+                    <div id="crypto-chart" class="chart-container"></div>
+                </div>
+
+                <div class="viz-card">
+                    <h3>Risk vs Return Analysis</h3>
+                    <button onclick="loadRiskReturnChart()" class="btn-primary">Generate Chart</button>
+                    <div id="risk-return-chart" class="chart-container"></div>
+                </div>
+
+                <div class="viz-card">
+                    <h3>Market Sentiment Heatmap</h3>
+                    <button onclick="loadMarketSentimentChart()" class="btn-primary">Generate Chart</button>
+                    <div id="market-sentiment-chart" class="chart-container"></div>
+                </div>
+
+                <div class="viz-card">
+                    <h3>Income vs Expense Breakdown</h3>
+                    <button onclick="loadIncomeExpenseChart()" class="btn-primary">Generate Chart</button>
+                    <div id="income-expense-chart" class="chart-container"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Fintech Learning Hub | 6-Hour Comprehensive Course</p>
+            <p>Topics: API Integration • Payment Gateways • Blockchain • Robo-Advisory • Case Studies</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Case Study Details -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Modal for Graph Enlargement -->
+    <div id="graph-modal" class="graph-modal">
+        <div class="graph-modal-content">
+            <span class="graph-close" onclick="closeGraphModal()">&times;</span>
+            <div class="graph-modal-title" id="graph-modal-title"></div>
+            <img id="graph-modal-image" src="" alt="Enlarged Graph" style="width: 100%; height: auto;">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
